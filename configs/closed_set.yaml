@@ -1,0 +1,36 @@
+# Closed-set protocol: train on CAMERA25 synthetic + REAL275 real train split,
+# evaluate on the REAL275 test split. Produces Table 1, Table 3, Table 5 and Table 6.
+#
+# Ablation flags (Table 3 / 5 / 6) are selected on the command line and only switch
+# the flags below; every shared hyperparameter stays in base.yaml.
+
+defaults:
+  - base
+
+experiment: closed_set
+
+data:
+  train:
+    - CAMERA25:train
+    - REAL275:train
+  test: REAL275:test
+
+ablation:
+  # cumulative configurations A-D of Table 3
+  depth_prior: true            # off for the MonoDiff9D baseline row
+  bidirectional_attention: true
+  nocs_supervision: true
+
+depth_references:
+  # Table 5: O1 swaps measured REAL275 depth without retraining, O2 retrains after the
+  # swap, O3 additionally injects the dataset metric scale on top of O2.
+  O1: {swap_depth: true,  retrain: false, inject_dataset_scale: false}
+  O2: {swap_depth: true,  retrain: true,  inject_dataset_scale: false}
+  O3: {swap_depth: true,  retrain: true,  inject_dataset_scale: true}
+
+direction_variants:
+  # Table 6: one-way and two-way variants of the cross-attention
+  A: {geometry_to_visual: false, visual_to_geometry: false}
+  B: {geometry_to_visual: false, visual_to_geometry: true}
+  C: {geometry_to_visual: true,  visual_to_geometry: false}
+  D: {geometry_to_visual: true,  visual_to_geometry: true}

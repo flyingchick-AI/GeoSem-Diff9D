@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+title: "GeoSem-Diff9D: Monocular Category-Level 9D Pose Estimation with Metric Depth and Text-Conditioned Diffusion"
+message: "If you use this code, please cite the manuscript."
+type: software
+authors:
+  - name: "Anonymous Authors"
+abstract: >-
+  Reference implementation and reproduction protocol for monocular category-level 9D
+  pose estimation using an external metric depth prior, bidirectional cross-attention
+  between visual and geometric branches, and a diffusion pose head with NOCS auxiliary
+  supervision.
+repository-code: "https://github.com/flyingchick-AI/GeoSem-Diff9D"
+license: null
+keywords:
+  - 9D object pose estimation
+  - category-level pose estimation
+  - diffusion models
+  - text conditioning
+  - metric depth
+  - cross-modal attention

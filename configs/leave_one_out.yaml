@@ -1,0 +1,31 @@
+# Six-class leave-one-category-out protocol. Produces Table 2 and Fig. 4(a).
+#
+# One of the six REAL275 classes is held out at a time: the model is trained on the
+# other five and evaluated on the held-out class. Both the REAL275 real training
+# samples and the CAMERA25 synthetic samples of the held-out class are removed.
+# Each fold keeps the existing REAL275 NOCS convention, so this measures generalization
+# under a fixed category-level convention, not open-world pose estimation.
+
+defaults:
+  - base
+
+experiment: leave_one_out
+
+data:
+  classes:
+    - bottle
+    - bowl
+    - camera
+    - can
+    - laptop
+    - mug
+  drop_held_out_from: [REAL275:train, CAMERA25:train]
+
+folds:
+  enabled: true
+  folds: 6
+  # Each fold records its own metrics; Fig. 4(a) plots the paired per-fold results.
+
+report:
+  aggregate: mean
+  paired_with: reproduced_baseline

@@ -1,0 +1,21 @@
+# Core
+torch>=2.1.0
+torchvision>=0.16.0
+numpy>=1.24
+scipy>=1.11
+pyyaml>=6.0
+
+# Image and geometry
+opencv-python>=4.8
+pillow>=10.0
+trimesh>=4.0
+
+# External backbones (install per the official repositories; see docs/ASSETS.md)
+# DINOv3 ViT-L/14      -- visual features
+# CLIP ViT-L/14        -- text encoder, 77-token context
+# Depth Anything 3     -- metric depth prior (Large)
+# Grounding DINO + SAM -- target mask
+# PointNet++           -- point cloud encoder
+
+# Evaluation
+tqdm>=4.66
