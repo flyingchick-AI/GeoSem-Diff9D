@@ -1,0 +1,36 @@
+# Perturbation settings for the robustness experiments (Fig. 3 and Table 4).
+#
+# These three degradations are applied to the REAL275 test set. All three methods
+# compared in Table 4 receive the *same* perturbed images, so the comparison is made
+# on identical inputs.
+#
+# The values below are the ones used for Fig. 3 and Table 4 of the manuscript
+# (Sec. 4.3.2): low light = brightness 0.15, gamma 2.2, Gaussian noise sigma 0.02,
+# 8-bit quantisation; occlusion = 3 zero-filled rectangles covering 15% of the image in
+# total, aspect ratio 0.5-2.0, positions sampled uniformly, layout seeded from the file
+# name; combined = low light followed by occlusion.
+
+seed: 0
+
+low_light:
+  description: heavy low light
+  brightness_factor: 0.15     # multiplicative intensity scaling in [0, 1] space
+  gamma: 2.2                  # power-law response
+  noise_sigma: 0.02           # additive Gaussian noise, fraction of full scale
+  quantize: true              # keep 8-bit output after degradation
+
+occlusion:
+  description: rectangular occlusion
+  num_rectangles: 3
+  area_fraction: 0.15         # total occluded area as a fraction of the image
+  aspect_range: [0.5, 2.0]
+  fill: zero                  # zero | mean | noise
+  seed_offset: 1000           # rectangles are sampled per image, deterministically
+
+combined:
+  description: low light plus rectangular occlusion
+  compose_order: [low_light, occlusion]
+
+output:
+  format: png
+  keep_original_extension: false

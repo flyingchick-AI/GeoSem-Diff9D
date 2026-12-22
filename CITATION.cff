@@ -3,7 +3,16 @@ title: "GeoSem-Diff9D: Monocular Category-Level 9D Pose Estimation with Metric D
 message: "If you use this code, please cite the manuscript."
 type: software
 authors:
-  - name: "Anonymous Authors"
+  - family-names: "Wang"
+    given-names: "Yan"
+  - family-names: "Xie"
+    given-names: "Xiao"
+  - family-names: "Wang"
+    given-names: "Hui"
+  - family-names: "Xu"
+    given-names: "Shaowei"
+  - family-names: "Wang"
+    given-names: "Shiqing"
 abstract: >-
   Reference implementation and reproduction protocol for monocular category-level 9D
   pose estimation using an external metric depth prior, bidirectional cross-attention

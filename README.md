@@ -14,10 +14,10 @@ list, and the scripts that generate the degraded inputs for the robustness exper
 | External asset list and version pinning | available |
 | Image perturbation scripts (Fig. 3, Table 4) | available |
 | Evaluation protocol documentation | available |
-| Model implementation | in preparation |
-| Trained weights | in preparation |
+| Model implementation | in preparation (to be released here upon acceptance) |
+| Trained weights | in preparation (to be released here upon acceptance) |
 
-Items marked *in preparation* will be added before publication. Every number in the
+Items marked *in preparation* will be added to this repository upon acceptance. Every number in the
 manuscript is produced by the configuration in `configs/`, so the protocol is fully
 specified even where the implementation is still being cleaned up.
 
@@ -38,8 +38,9 @@ Three components are combined:
    as an auxiliary task and is active only during training; the regression head is
    likewise training-only, so inference is not slowed by either.
 
-Target mask comes from Grounding DINO + SAM. Visual features come from DINOv3
-(ViT-L/14). The diffusion uses T = 1000 steps with DDIM sampling at 10 steps.
+At deployment the target mask comes from Grounding DINO + SAM; all reported numbers use
+the ground-truth instance masks of REAL275 (Sec. 4.1.1). Visual features come from
+DINOv3 (ViT-L/16). The diffusion uses T = 1000 steps with DDIM sampling at 10 steps.
 
 ## Results (REAL275, protocols used in the paper)
 
@@ -51,10 +52,14 @@ Target mask comes from Grounding DINO + SAM. Visual features come from DINOv3
 | Leave-one-category-out, mean | 25.6% | 5.7% |
 
 Under synthetic degradation, 3D IoU50 falls to **19.7%** (heavy low light) and
-**27.4%** (rectangular occlusion), above the baseline in both settings.
+**27.4%** (rectangular occlusion), above the baseline in both settings. The perturbation
+parameters are the ones in `configs/perturbation.yaml` (Sec. 4.3.2); one severity per
+degradation is evaluated and depth accuracy under degradation is not separately reported.
 
 The ablation attributes the largest single share to external metric depth (5.7 points),
-followed by the interaction structure (1.3) and NOCS supervision (0.8).
+followed by the interaction structure (1.3) and NOCS supervision (0.8). A parameter-matched
+direction study confirms the interaction gain at 1.9 points (Table 6), above the 1.8-point
+sampling reference of Sec. 4.1.2.
 
 **Note on the baseline.** The comparison is internal to one training configuration: the
 baseline is our own reproduction of MonoDiff9D, retrained under the same protocol. The
@@ -121,7 +126,8 @@ bash scripts/eval_leave_one_out.sh
 ## Reproducibility notes
 
 All tables report a **single training and evaluation run**; no multi-seed repetition was
-performed. The standard error estimated from the 2760 REAL275 test targets describes
+performed. All experiments use a fixed random seed (0) and latency is averaged over 100
+forward passes. The standard error estimated from the 2760 REAL275 test targets describes
 sampling fluctuation of one proportion only. It contains no training randomness and is
 not a significance test between two methods on the same test set. Comparisons between
 methods are paired sample by sample, and frames from one scene may be correlated, so
@@ -138,4 +144,4 @@ use. Dataset licenses remain with their original authors.
 
 ## Citation
 
-See `CITATION.cff`. The entry will be updated with full author details on publication.
+See `CITATION.cff` for the author list and citation metadata.
