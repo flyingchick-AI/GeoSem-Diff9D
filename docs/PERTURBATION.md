@@ -18,9 +18,9 @@ x = clip(x + n, 0, 1)        # n ~ Normal(0, sigma^2), independent per pixel and
 x = round(x * 255) / 255     # quantise back to 8 bit
 ```
 
-Parameters live in `configs/perturbation.yaml` under `low_light`. The default values
-shipped here are a reference implementation; if you are reproducing a specific published
-row, check them against the settings the authors used.
+Parameters live in `configs/perturbation.yaml` under `low_light`; the values there
+(brightness 0.15, gamma 2.2, sigma 0.02, 8-bit quantisation) are the ones used for
+Fig. 3 and Table 4 of the manuscript (Sec. 4.3.2).
 
 ## Rectangular occlusion
 
@@ -36,6 +36,8 @@ rectangle covers an equal share of the target area:
 
 Rectangles may overlap; the effective occluded area is therefore at most `area_fraction`,
 not exactly it. This is intentional and matches how the examples in Fig. 3 look.
+In the manuscript the settings are three rectangles, `area_fraction` 0.15,
+`aspect_range` [0.5, 2.0] and zero fill.
 
 ## Combined
 
@@ -68,3 +70,9 @@ python scripts/make_perturbations.py \
 
 Then point the evaluation config at `data/REAL275/test_degraded/<kind>` instead of the
 clean test set.
+
+## Scope of the evaluation
+
+The manuscript applies each degradation at a single severity and does not report the
+depth estimator's accuracy under degradation separately; only the pose metrics of
+Table 4 are reported.

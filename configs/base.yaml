@@ -15,12 +15,13 @@ data:
   test_targets: 2760            # REAL275 test set, used for the binomial standard error
 
 model:
-  visual_backbone: dinov3_vitl14        # DINOv3 ViT-L/14, frozen
+  visual_backbone: dinov3_vitl16        # DINOv3 ViT-L/16, frozen
   text_encoder: clip_vitl14             # CLIP ViT-L/14, frozen, 77-token context
   depth_prior: depth_anything_3_large   # external metric depth, not fine-tuned on REAL275
   point_encoder: pointnet2
   segmentation: [grounding_dino, sam]
-  condition_dim: 1024
+  stream_dim: 256               # d in Sec. 3.2: each of the four terms of Eq. (6) is projected to d = 256
+  condition_dim: 1024           # c_d = 4 * d = 1024 (two pooled streams, pooled text, timestep embedding)
   bidirectional_attention: true
   nocs_head: true                # training only
   regression_head: training_only
@@ -28,6 +29,7 @@ model:
 diffusion:
   schedule: ddpm
   timesteps: 1000
+  timestep_embedding_dim: 256   # c_time in Eq. (6), same dimension d as the three streams
   sampler: ddim
   sampling_steps: 10
 

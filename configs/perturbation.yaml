@@ -4,9 +4,11 @@
 # compared in Table 4 receive the *same* perturbed images, so the comparison is made
 # on identical inputs.
 #
-# IMPORTANT: the numeric defaults below are the reference implementation shipped with
-# this repository. The values used to produce the published Table 4 are the ones the
-# authors ran; adjust them here if you are reproducing a specific row.
+# The values below are the ones used for Fig. 3 and Table 4 of the manuscript
+# (Sec. 4.3.2): low light = brightness 0.15, gamma 2.2, Gaussian noise sigma 0.02,
+# 8-bit quantisation; occlusion = 3 zero-filled rectangles covering 15% of the image in
+# total, aspect ratio 0.5-2.0, positions sampled uniformly, layout seeded from the file
+# name; combined = low light followed by occlusion.
 
 seed: 0
 

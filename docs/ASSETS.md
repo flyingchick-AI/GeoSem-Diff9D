@@ -29,7 +29,7 @@ data/
 
 | Component | Version | Role | Fine-tuned |
 | --- | --- | --- | --- |
-| DINOv3 | ViT-L/14 | visual features | no |
+| DINOv3 | ViT-L/16 | visual features | no |
 | CLIP | ViT-L/14, 77-token context | category text condition | no |
 | Depth Anything 3 | Large | external metric depth prior | **no** (not fine-tuned on REAL275) |
 | Grounding DINO | detection | target box, inference only | no |
